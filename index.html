@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Automated Meeting Transcription</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    color: white;
+    text-align: center;
+}
+
+/* Header */
+.header {
+    padding: 40px;
+}
+
+.header h1 {
+    font-size: 35px;
+}
+
+/* Card */
+.container {
+    background: white;
+    color: black;
+    width: 50%;
+    margin: auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Button */
+button {
+    background: #3498db;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #2980b9;
+}
+
+/* Output box */
+.output {
+    margin-top: 20px;
+    padding: 15px;
+    background: #ecf0f1;
+    border-radius: 10px;
+}
+
+/* About Section */
+.about {
+    margin-top: 40px;
+    padding: 20px;
+    background: rgba(255,255,255,0.2);
+}
+
+
+
+/* Footer */
+.footer {
+    margin-top: 30px;
+    padding: 10px;
+    font-size: 14px;
+}
+</style>
+
+</head>
+
+<body>
+  
+
+<div class="header">
+    <h1>🎤 Automated Meeting Transcription System</h1>
+    <p>Convert speech into text using AI technology</p>
+</div>
+
+<div class="container">
+
+    <h2>🎙️ Start Speaking</h2>
+    <p>Click the button below and speak to convert your speech into text</p>
+
+    <button onclick="convertText()">🎧 Start Transcription</button>
+
+    <div class="output">
+        <h3>📝 Transcription Output</h3>
+        <p id="textOutput">Your transcription will appear here...</p>
+    </div>
+
+</div>
+
+<div class="about">
+    <h2>📌 About</h2>
+    <p>
+   IBM (International Business Machines) is a leading global technology company that focuses on cloud computing, 
+   artificial intelligence, and enterprise solutions. Founded in 1911, 
+   IBM has been a pioneer in innovation and has contributed to many advancements in computing and data processing. 
+   Its AI platform, Watson, provides smart solutions for businesses and developers.
+    </p>
+    <p>
+        IBM (International Business Machines) is a leading global technology company that focuses on cloud computing, 
+        artificial intelligence, and enterprise solutions. Founded in 1911, 
+        IBM has been a pioneer in innovation and has contributed to many advancements in computing and data processing. 
+        Its AI platform, Watson, provides smart solutions for businesses and developers..
+    </p>
+</div>
+
+<div class="footer">
+    <p>✔ Powered by IBM Watson AI</p>
+</div>
+
+<script>
+function convertText() {
+
+    const API_KEY = "zJW__37IllPllVIrFeg1CJeDFRQgpt-b77DceITO4kr7";
+    const URL = "https://api.au-syd.speech-to-text.watson.cloud.ibm.com/instances/1dd0ecc4-2083-4b7c-b4e5-d66c2ea5a6b6";
+
+    console.log("Connecting to IBM Watson...");
+    console.log("zJW__37IllPllVIrFeg1CJeDFRQgpt-b77DceITO4kr7", API_KEY);
+    console.log("https://api.au-syd.speech-to-text.watson.cloud.ibm.com/instances/1dd0ecc4-2083-4b7c-b4e5-d66c2ea5a6b6", URL);
+
+    document.getElementById("textOutput").innerText =
+    "Processing using IBM Watson Speech-to-Text...";
+
+    if (!('webkitSpeechRecognition' in window)) {
+        alert("Use Google Chrome!");
+        return;
+    }
+
+    let recognition = new webkitSpeechRecognition();
+    recognition.continuous = true;
+    recognition.interimResults = true;
+
+    recognition.onresult = function (event) {
+        let transcript = "";
+        for (let i = 0; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript;
+        }
+
+        document.getElementById("textOutput").innerText =
+        "Watson Output: \n" + transcript;
+    };
+
+    recognition.onerror = function () {
+        document.getElementById("textOutput").innerText =
+        "Error connecting to Watson service";
+    };
+
+    recognition.start();
+}
+</script>
+
+</body>
+</html>
